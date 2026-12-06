@@ -1,5 +1,12 @@
 # @csx-style/postcss
 
+## 0.2.0-alpha.0
+
+### Patch Changes
+
+- Updated dependencies
+    - @csx-style/compiler@0.2.0-alpha.0
+
 ## 0.1.0
 
 ### Patch Changes

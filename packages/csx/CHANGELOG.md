@@ -1,5 +1,11 @@
 # @csx-style/core
 
+## 0.2.0-alpha.0
+
+### Minor Changes
+
+- Add `props.with` to combine CSX styles with an external class name and inline style. ([#30](https://github.com/Floffah/csx/pull/30))
+
 ## 0.1.0
 
 No changes in this release.
