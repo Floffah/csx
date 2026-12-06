@@ -30,3 +30,17 @@ test("ignores omitted styles", () => {
     });
     expect(csx.props()).toEqual({ className: "" });
 });
+
+test("combines external props with resolved CSX styles", () => {
+    const style = { "--font-size": "1rem" };
+
+    const result = csx.props.with(
+        { className: "font-variable custom", style },
+        { color: "c1111111" },
+        false,
+        { color: "c2222222" },
+    );
+
+    expect(result.className).toBe("c2222222 font-variable custom");
+    expect(result.style).toBe(style);
+});

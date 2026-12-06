@@ -2,7 +2,9 @@ import { clsx } from "clsx";
 
 export type CSXStyle = Readonly<Record<string, string>>;
 
-export function props(...styles: (CSXStyle | false | null | undefined)[]) {
+type StyleInput = CSXStyle | false | null | undefined;
+
+export function props(...styles: StyleInput[]) {
     const classes = new Map<string, string>();
 
     for (const style of styles) {
@@ -14,3 +16,13 @@ export function props(...styles: (CSXStyle | false | null | undefined)[]) {
 
     return { className: clsx([...classes.values()]) };
 }
+
+props.with = function withExternalProps<Style extends object = never>(
+    {
+        className,
+        style,
+    }: { className?: string | null | undefined; style?: Style | undefined },
+    ...styles: StyleInput[]
+) {
+    return { className: clsx(props(...styles).className, className), style };
+};

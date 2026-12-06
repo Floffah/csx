@@ -116,6 +116,36 @@ export function Button({ primary }) {
 
 When `primary` is true, the later style overrides the background color and the button keeps its padding. For plain JavaScript, assign `props(styles.button).className` to the element's `className`.
 
+### Compose styles in reusable components
+
+Prefer accepting an optional `csx` prop typed as `CSXStyle[]`. Spread it after the component's own styles so callers can override individual properties while keeping the rest of the component's styles.
+
+```tsx
+import { props, type CSXStyle } from "@csx-style/core";
+
+import styles from "./Button.x.css";
+
+export function Button({ csx = [] }: { csx?: CSXStyle[] }) {
+    return (
+        <button type="button" {...props(styles.button, ...csx)}>
+            Save
+        </button>
+    );
+}
+```
+
+A caller can pass `<Button csx={[pageStyles.saveButton]} />`.
+
+### Combine CSX with external classes and inline styles
+
+Use `props.with({ className, style }, ...styles)` when an integration supplies a class name or inline style, such as a class from `next/font` that defines a CSS variable. Either external prop can be omitted.
+
+```tsx
+<div {...props.with({ className: inter.variable }, styles.panel)} />
+```
+
+`props.with` combines the class names and passes the inline style through. CSX resolves conflicts between its own styles, and the browser applies external declarations according to the CSS cascade. Adding an external class last does not give it precedence. Reserve this API for interoperability and prefer composing CSX styles for routine overrides.
+
 ## TypeScript
 
 Add these compiler options to the TypeScript config that covers your app code. If you already use `rootDirs`, add `.csx/types` alongside your existing roots. The paths below assume the config is in the app root.
